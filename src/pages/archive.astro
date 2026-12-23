@@ -1,0 +1,379 @@
+---
+import Icon from '@/components/Icon.astro';
+import { TAGS } from '@/data/tags';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatDate } from '@/lib/format';
+import { getPosts, groupPostsByYear, readingTime } from '@/lib/posts';
+import { postUrl, withBase } from '@/lib/url';
+
+const posts = await getPosts();
+const groups = groupPostsByYear(posts);
+---
+
+<BaseLayout
+  title="归档"
+  description={`${new Date().getFullYear()} 年及以前写下的全部文章，按时间顺序排列。共 ${posts.length} 篇。`}
+>
+  <section class="page-hero container archive-hero">
+    <div>
+      <p class="eyebrow">Archive · 时间线</p>
+      <h1>所有写下的，<br /><em>都在这里。</em></h1>
+      <p class="lead">按时间排列的全部文章。它们像一棵树的年轮，记录着我在不同阶段认真想过的事情。</p>
+    </div>
+    <div class="archive-count" aria-label={`共 ${posts.length} 篇文章`}>
+      <strong>{String(posts.length).padStart(2, '0')}</strong>
+      <span>篇 · ARTICLES</span>
+    </div>
+  </section>
+
+  <div class="container archive-body">
+    {
+      groups.map(({ year, posts: yearPosts }) => (
+        <section class="archive-year" aria-labelledby={`year-${year}`}>
+          <header class="year-head">
+            <h2 id={`year-${year}`}>{year}</h2>
+            <span>{yearPosts.length} 篇记录</span>
+            <span class="year-line" aria-hidden="true"></span>
+          </header>
+
+          <ol class="archive-list">
+            {yearPosts.map((post) => (
+              <li class="archive-entry">
+                <a class="archive-row" href={postUrl(post.id)}>
+                  <span class="entry-date">
+                    <time datetime={post.data.pubDate.toISOString()}>
+                      {formatDate(post.data.pubDate, 'numeric')}
+                    </time>
+                    <span>约 {readingTime(post)} 分钟</span>
+                  </span>
+                  <span class="entry-main">
+                    <span class="entry-title">{post.data.title}</span>
+                    <span class="entry-desc">{post.data.description}</span>
+                    <span class="entry-tags">
+                      {post.data.tags.map((tag) => (
+                        <span>#{TAGS[tag].name}</span>
+                      ))}
+                    </span>
+                  </span>
+                  <span class="entry-arrow" aria-hidden="true">
+                    <Icon name="arrow-up-right" size={18} />
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))
+    }
+  </div>
+
+  <div class="container archive-cta">
+    <p>想换一种方式逛逛？</p>
+    <div class="archive-cta-actions">
+      <a class="btn btn-secondary" href={withBase('/tags/')}>
+        按主题阅读
+        <Icon name="arrow-up-right" size={16} />
+      </a>
+      <a class="btn btn-secondary" href={withBase('/rss.xml')}>
+        <Icon name="rss" size={16} />
+        RSS 订阅
+      </a>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .archive-hero {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 32px;
+  }
+
+  .archive-hero h1 em {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .archive-count {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 140px;
+    height: 140px;
+    margin-bottom: 8px;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: var(--surface);
+    text-align: center;
+  }
+
+  .archive-count::before {
+    content: '';
+    position: absolute;
+    inset: 9px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 50%;
+    opacity: 0.7;
+  }
+
+  .archive-count strong {
+    position: relative;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 2.8rem;
+    font-weight: 600;
+    line-height: 1;
+  }
+
+  .archive-count span {
+    position: relative;
+    margin-top: 5px;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+  }
+
+  .archive-body {
+    padding-bottom: 8px;
+  }
+
+  .archive-year + .archive-year {
+    margin-top: clamp(46px, 6vw, 74px);
+  }
+
+  .year-head {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .year-head h2 {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: clamp(3.15rem, 6vw, 4.5rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  .year-head > span:not(.year-line) {
+    margin-top: 8px;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+
+  .year-line {
+    flex: 1;
+    height: 1px;
+    margin-top: 8px;
+    background: var(--line);
+  }
+
+  .archive-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .archive-entry {
+    border-top: 1px solid var(--line);
+  }
+
+  .archive-entry:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .archive-row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 126px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(16px, 3vw, 34px);
+    padding: 25px 16px 25px 12px;
+    border-radius: 15px;
+    color: inherit;
+    text-decoration: none;
+    transition:
+      background-color 0.25s ease,
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .archive-row:hover {
+    background: var(--surface);
+    transform: translateX(4px);
+  }
+
+  .entry-date {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.02em;
+    line-height: 1.65;
+  }
+
+  .entry-date time {
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+
+  .entry-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .entry-title {
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: clamp(1.32rem, 2.15vw, 1.68rem);
+    font-weight: 650;
+    line-height: 1.45;
+    letter-spacing: -0.012em;
+    transition: color 0.2s ease;
+  }
+
+  .archive-row:hover .entry-title {
+    color: var(--accent-strong);
+  }
+
+  .entry-desc {
+    display: -webkit-box;
+    max-width: 46em;
+    margin-top: 5px;
+    overflow: hidden;
+    color: var(--ink-3);
+    font-size: 0.83rem;
+    line-height: 1.8;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+  }
+
+  .entry-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 7px;
+    color: var(--ink-3);
+    font-size: 0.68rem;
+    font-weight: 600;
+    line-height: 1.6;
+  }
+
+  .entry-arrow {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink-3);
+    transition:
+      color 0.25s ease,
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .archive-row:hover .entry-arrow {
+    border-color: var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+    transform: rotate(45deg);
+  }
+
+  .archive-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px 28px;
+    margin-top: clamp(36px, 5vw, 54px);
+    padding-top: 25px;
+    border-top: 1px solid var(--line);
+  }
+
+  .archive-cta p {
+    color: var(--ink-2);
+    font-family: var(--font-serif);
+    font-size: 1.16rem;
+    font-weight: 600;
+  }
+
+  .archive-cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  @media (max-width: 720px) {
+    .archive-hero {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    .archive-count {
+      width: 112px;
+      height: 112px;
+      margin-bottom: 0;
+    }
+
+    .archive-count strong {
+      font-size: 2.15rem;
+    }
+
+    .archive-row {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 8px 14px;
+      padding: 21px 8px 22px 6px;
+    }
+
+    .entry-date {
+      grid-column: 1 / -1;
+      flex-direction: row;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .entry-date span::before {
+      content: '·';
+      margin-right: 9px;
+      opacity: 0.5;
+    }
+
+    .entry-arrow {
+      width: 32px;
+      height: 32px;
+    }
+
+    .entry-desc {
+      -webkit-line-clamp: 2;
+    }
+  }
+
+  @media (max-width: 440px) {
+    .archive-cta-actions {
+      width: 100%;
+    }
+
+    .archive-cta-actions .btn {
+      flex: 1;
+      padding-inline: 15px;
+      font-size: 0.82rem;
+    }
+  }
+</style>

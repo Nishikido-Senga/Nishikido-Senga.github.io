@@ -1,0 +1,274 @@
+---
+import Icon from '@/components/Icon.astro';
+import { SITE } from '@/config';
+import { withBase } from '@/lib/url';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="footer-orbit" aria-hidden="true"></div>
+  <div class="footer-watermark" aria-hidden="true">SENGA</div>
+
+  <div class="container footer-inner">
+    <div class="footer-top">
+      <div class="footer-intro">
+        <a class="footer-brand" href={withBase('/')} aria-label={`${SITE.name} 首页`}>
+          Senga<span>.</span>
+        </a>
+        <p class="footer-tagline">
+          {SITE.tagline}<br />
+          感谢你读到这里。
+        </p>
+      </div>
+
+      <div class="footer-columns">
+        <div class="footer-column">
+          <p class="footer-heading">浏览</p>
+          <ul>
+            {
+              SITE.nav.map((item) => (
+                <li>
+                  <a href={withBase(item.href)}>{item.label}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div class="footer-column">
+          <p class="footer-heading">保持联系</p>
+          <ul>
+            <li>
+              <a href={SITE.social.github} target="_blank" rel="noopener noreferrer">
+                <Icon name="github" size={16} />
+                GitHub
+                <Icon name="arrow-up-right" size={13} class="external-icon" />
+              </a>
+            </li>
+            <li>
+              <a href={withBase('/rss.xml')}>
+                <Icon name="rss" size={16} />
+                RSS 订阅
+              </a>
+            </li>
+            <li>
+              <a href="#top">
+                <Icon name="arrow-up" size={15} />
+                回到顶部
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© {year} {SITE.author.name}. 用心记录，慢慢更新。</p>
+      <p class="footer-made">
+        用 <span>Astro</span> 与耐心搭建 · 托管于 <span>GitHub Pages</span>
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    --f-bg: #152922;
+    --f-text: #f3ead9;
+    --f-muted: rgba(243, 234, 217, 0.64);
+    --f-line: rgba(243, 234, 217, 0.15);
+    --f-accent: #f08c6b;
+    position: relative;
+    overflow: hidden;
+    margin-top: clamp(80px, 10vw, 140px);
+    background: var(--f-bg);
+    color: var(--f-text);
+  }
+
+  :global(html[data-theme='dark']) .site-footer {
+    --f-bg: #0b1311;
+    border-top: 1px solid rgba(243, 234, 217, 0.08);
+  }
+
+  .footer-orbit {
+    position: absolute;
+    top: -130px;
+    right: -70px;
+    width: 360px;
+    height: 360px;
+    border: 1px solid var(--f-line);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .footer-orbit::before {
+    content: '';
+    position: absolute;
+    inset: 54px;
+    border: 1px dashed var(--f-line);
+    border-radius: 50%;
+  }
+
+  .footer-orbit::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #cf5b3f;
+    transform: translate(-50%, -50%);
+    opacity: 0.78;
+  }
+
+  .footer-watermark {
+    position: absolute;
+    right: -12px;
+    bottom: -62px;
+    color: var(--f-text);
+    font-family: var(--font-serif);
+    font-size: clamp(10rem, 24vw, 21rem);
+    font-weight: 700;
+    line-height: 0.85;
+    letter-spacing: -0.06em;
+    opacity: 0.032;
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .footer-inner {
+    position: relative;
+    z-index: 1;
+    padding-top: clamp(56px, 7vw, 86px);
+    padding-bottom: 26px;
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: clamp(40px, 8vw, 110px);
+    align-items: start;
+  }
+
+  .footer-brand {
+    display: inline-block;
+    color: var(--f-text);
+    font-family: var(--font-serif);
+    font-size: clamp(2.9rem, 5vw, 4rem);
+    font-weight: 600;
+    line-height: 1;
+    letter-spacing: -0.035em;
+    text-decoration: none;
+  }
+
+  .footer-brand span {
+    color: var(--f-accent);
+  }
+
+  .footer-tagline {
+    margin: 22px 0 0;
+    color: var(--f-muted);
+    font-family: var(--font-serif);
+    font-size: clamp(1.05rem, 1.6vw, 1.22rem);
+    line-height: 1.85;
+  }
+
+  .footer-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .footer-heading {
+    margin: 4px 0 18px;
+    color: var(--f-muted);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .footer-column ul {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-column a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: rgba(243, 234, 217, 0.88);
+    font-size: 0.92rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition:
+      color 0.2s ease,
+      transform 0.2s ease;
+  }
+
+  .footer-column a:hover {
+    color: var(--f-accent);
+    transform: translateX(3px);
+  }
+
+  .external-icon {
+    opacity: 0.55;
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px 28px;
+    margin-top: clamp(48px, 6vw, 72px);
+    padding-top: 22px;
+    border-top: 1px solid var(--f-line);
+    color: var(--f-muted);
+    font-size: 0.75rem;
+    line-height: 1.7;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  .footer-made span {
+    color: rgba(243, 234, 217, 0.9);
+    font-weight: 600;
+  }
+
+  @media (max-width: 720px) {
+    .footer-top {
+      grid-template-columns: 1fr;
+      gap: 38px;
+    }
+
+    .footer-columns {
+      gap: 20px;
+    }
+
+    .footer-orbit {
+      top: -180px;
+      right: -150px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .footer-columns {
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .footer-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
+</style>

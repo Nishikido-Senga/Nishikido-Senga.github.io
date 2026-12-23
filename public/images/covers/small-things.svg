@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">把一件小事，做得刚刚好</title>
+  <desc id="desc">暖色桌面上的静物插画：一本摊开叠放的靛蓝书、一枚珊瑚色书签，以及一只冒着热气的杯子。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f2e8d8"/>
+      <stop offset="1" stop-color="#e9dcc7"/>
+    </linearGradient>
+    <clipPath id="cupClip">
+      <path d="M704 388h214l-20 186q-4 30-42 30H766q-38 0-42-30Z"/>
+    </clipPath>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+
+  <!-- large geometric fields -->
+  <circle cx="341" cy="298" r="172" fill="#2d4375"/>
+  <circle cx="341" cy="298" r="130" fill="none" stroke="#f3e8d5" stroke-width="2" opacity=".6"/>
+  <circle cx="341" cy="298" r="99" fill="none" stroke="#f3e8d5" stroke-width="2" opacity=".35"/>
+  <path d="M756 602a254 254 0 0 1 508 0Z" fill="#dca84d"/>
+  <path d="M836 602a174 174 0 0 1 348 0Z" fill="#c95b43"/>
+  <g fill="none" stroke="#1e2a28" stroke-width="2" opacity=".55">
+    <circle cx="1013" cy="289" r="118" stroke-dasharray="3 11"/>
+  </g>
+  <circle cx="1034" cy="168" r="52" fill="#dca84d"/>
+  <circle cx="1034" cy="168" r="84" fill="none" stroke="#1e2a28" stroke-width="1.5" opacity=".28"/>
+
+  <!-- tiny details -->
+  <g fill="#1e2a28" opacity=".6">
+    <circle cx="627" cy="147" r="4"/><circle cx="648" cy="147" r="4"/><circle cx="669" cy="147" r="4"/>
+    <circle cx="627" cy="168" r="4"/><circle cx="648" cy="168" r="4"/><circle cx="669" cy="168" r="4"/>
+  </g>
+  <g fill="none" stroke="#1e2a28" stroke-width="2.4" stroke-linecap="round" opacity=".65">
+    <path d="M95 177v18M86 186h18"/><path d="M602 260v16M594 268h16"/><path d="M1120 308v18M1111 317h18"/>
+  </g>
+
+  <!-- table line -->
+  <path d="M72 606H1134" stroke="#1e2a28" stroke-width="4" opacity=".75"/>
+  <path d="M72 623H1134" stroke="#1e2a28" stroke-width="1.5" opacity=".27"/>
+
+  <!-- book stack -->
+  <g>
+    <ellipse cx="338" cy="612" rx="258" ry="20" fill="#1e2a28" opacity=".13"/>
+    <rect x="116" y="523" width="440" height="85" rx="13" fill="#1e2a28"/>
+    <rect x="130" y="510" width="412" height="27" rx="7" fill="#faf2e5"/>
+    <path d="M159 524h354M159 532h330" stroke="#1e2a28" stroke-width="2" opacity=".22"/>
+    <rect x="116" y="451" width="418" height="82" rx="12" fill="#2d4375"/>
+    <rect x="136" y="438" width="382" height="29" rx="7" fill="#f7eedf"/>
+    <path d="M163 452h324M163 459h292" stroke="#1e2a28" stroke-width="2" opacity=".22"/>
+    <rect x="140" y="477" width="70" height="12" rx="6" fill="#e27352"/>
+    <rect x="226" y="477" width="34" height="12" rx="6" fill="#dca84d"/>
+    <!-- bookmark ribbon -->
+    <path d="M462 440h58v205l-29-22-29 22Z" fill="#cc5a43"/>
+    <path d="M462 440h58v20h-58Z" fill="#a64633" opacity=".45"/>
+    <circle cx="491" cy="502" r="9" fill="none" stroke="#f8efdf" stroke-width="3"/>
+    <path d="M491 511v44" stroke="#f8efdf" stroke-width="3" stroke-linecap="round"/>
+  </g>
+
+  <!-- saucer and cup -->
+  <g>
+    <ellipse cx="800" cy="614" rx="173" ry="24" fill="#1e2a28" opacity=".16"/>
+    <ellipse cx="800" cy="605" rx="169" ry="23" fill="#f6eddf"/>
+    <ellipse cx="800" cy="599" rx="169" ry="23" fill="#2d4375"/>
+    <ellipse cx="800" cy="593" rx="124" ry="16" fill="#f6eddf"/>
+    <path d="M918 424c85-22 101 104 15 121" fill="none" stroke="#1e2a28" stroke-width="24" stroke-linecap="round"/>
+    <path d="M914 423c80-20 93 100 13 117" fill="none" stroke="#f6eddf" stroke-width="14" stroke-linecap="round"/>
+    <path d="M704 388h214l-20 186q-4 30-42 30H766q-38 0-42-30Z" fill="#f9f2e5"/>
+    <g clip-path="url(#cupClip)">
+      <rect x="700" y="388" width="230" height="28" fill="#1e2a28"/>
+      <rect x="680" y="485" width="260" height="25" fill="#dca84d"/>
+      <path d="M730 562c38-32 83-31 126 0s71 20 102-5v80H700Z" fill="#cc5a43"/>
+      <circle cx="820" cy="453" r="21" fill="#cc5a43"/>
+      <path d="M801 453h38" stroke="#f8efdf" stroke-width="3"/>
+    </g>
+    <path d="M704 388h214l-20 186q-4 30-42 30H766q-38 0-42-30Z" fill="none" stroke="#1e2a28" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M704 388h214" stroke="#1e2a28" stroke-width="5" stroke-linecap="round"/>
+    <!-- steam -->
+    <g fill="none" stroke="#1e2a28" stroke-width="5" stroke-linecap="round" opacity=".72">
+      <path d="M770 344c-24-28 24-45 0-76-10-14-12-24-8-37"/>
+      <path d="M824 336c-25-30 26-49 0-81-7-10-10-19-9-28"/>
+      <path d="M878 347c-20-24 21-41 1-68-8-11-10-21-7-30"/>
+    </g>
+  </g>
+
+  <!-- paper clips / tiny connector -->
+  <g transform="translate(617 494) rotate(28)">
+    <rect x="-20" y="-50" width="40" height="100" rx="20" fill="none" stroke="#dca84d" stroke-width="7"/>
+    <rect x="-7" y="-36" width="14" height="72" rx="7" fill="none" stroke="#dca84d" stroke-width="5"/>
+  </g>
+
+  <!-- labels -->
+  <g fill="#1e2a28" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3.4">
+    <text x="60" y="76">SENGA'S NOTES</text>
+    <text x="1140" y="76" text-anchor="end">NO. 03 — 2026</text>
+  </g>
+  <path d="M60 94h310" stroke="#1e2a28" stroke-width="1.5" opacity=".45"/>
+
+  <!-- seal -->
+  <g transform="translate(1081 568)">
+    <rect width="56" height="108" rx="5" fill="#263c6e"/>
+    <g fill="#f7eedf" font-family="'Noto Serif SC', 'Songti SC', SimSun, serif" font-size="28" font-weight="700" text-anchor="middle">
+      <text x="28" y="42">小</text>
+      <text x="28" y="84">事</text>
+    </g>
+  </g>
+
+  <rect width="1200" height="750" filter="url(#grain)" opacity=".1" style="mix-blend-mode:multiply"/>
+</svg>

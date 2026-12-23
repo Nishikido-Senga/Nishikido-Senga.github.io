@@ -1,0 +1,1307 @@
+---
+import Icon from '@/components/Icon.astro';
+import PostCard from '@/components/PostCard.astro';
+import { TAG_KEYS, TAGS } from '@/data/tags';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { HOME, SITE } from '@/config';
+import { formatDate } from '@/lib/format';
+import { getCoverPath, getPosts, readingTime } from '@/lib/posts';
+import { absoluteUrl, assetUrl, postUrl, tagUrl, withBase } from '@/lib/url';
+
+const posts = await getPosts();
+const featured = posts.find((post) => post.data.featured) ?? posts[0];
+const latest = posts.filter((post) => post.id !== featured?.id).slice(0, 3);
+const activeTags = TAG_KEYS.map((key) => ({
+  key,
+  ...TAGS[key],
+  count: posts.filter((post) => post.data.tags.includes(key)).length,
+})).filter((tag) => tag.count > 0);
+
+const marqueeItems = [
+  { text: '慢慢写', lang: 'cn' },
+  { text: 'WRITE WITH CARE', lang: 'en' },
+  { text: '把日子过成素材', lang: 'cn' },
+  { text: 'STAY CURIOUS', lang: 'en' },
+  { text: '读得深一点', lang: 'cn' },
+  { text: 'LIVE DEEPLY', lang: 'en' },
+  { text: '记录即是抵抗遗忘', lang: 'cn' },
+  { text: 'READ & THINK', lang: 'en' },
+];
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    alternateName: SITE.title,
+    url: absoluteUrl('/'),
+    description: SITE.description,
+    inLanguage: SITE.language,
+    author: {
+      '@type': 'Person',
+      name: SITE.author.name,
+      url: SITE.author.github,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Blog',
+    name: SITE.name,
+    url: absoluteUrl('/'),
+    description: SITE.description,
+    inLanguage: SITE.language,
+    blogPost: posts.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.data.title,
+      description: post.data.description,
+      datePublished: post.data.pubDate.toISOString(),
+      url: absoluteUrl(`/posts/${post.id}/`),
+    })),
+  },
+];
+---
+
+<BaseLayout jsonLd={jsonLd}>
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow hero-eyebrow">{HOME.eyebrow}</p>
+        <h1 class="hero-title">
+          <span class="title-line">{HOME.headline[0]}</span>
+          <span class="title-line title-line-accent">
+            <span class="accent-word">{HOME.headline[1].replace('。', '')}</span><span class="accent-dot">。</span>
+            <svg class="title-scribble" viewBox="0 0 420 20" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M5 12C70 5 150 4 224 8c75 4 132 3 191-2" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"></path>
+              <path d="M57 18c94-5 192-4 301 0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" opacity=".5"></path>
+            </svg>
+          </span>
+        </h1>
+        <p class="hero-intro">{HOME.intro}</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={featured ? postUrl(featured.id) : withBase('/archive/')}>
+            读读最近的文章
+            <Icon name="arrow-right" size={17} />
+          </a>
+          <a class="btn btn-secondary" href={withBase('/about/')}>
+            关于这个博客
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        </div>
+        <div class="hero-stats" aria-label="博客概览">
+          <div class="hero-stat">
+            <strong>{String(posts.length).padStart(2, '0')}</strong>
+            <span>篇文章</span>
+          </div>
+          <div class="hero-stat">
+            <strong>{String(activeTags.length).padStart(2, '0')}</strong>
+            <span>个主题</span>
+          </div>
+          <div class="hero-stat">
+            <strong>{SITE.since}</strong>
+            <span>开始记录</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-arch"></div>
+        <div class="art-sun"></div>
+        <div class="note-sheet"></div>
+        <div class="note-card">
+          <div class="note-top">
+            <span>{HOME.noteLabel}</span>
+            <span class="note-no">NOTE · 01</span>
+          </div>
+          <p class="note-quote">
+            把零散的念头，<br />养成一片<em>森林</em>。
+          </p>
+          <div class="note-bottom">
+            <span>{HOME.noteFooter}</span>
+            <svg class="note-sprig" viewBox="0 0 68 62" fill="none" aria-hidden="true">
+              <path d="M8 55c15-12 28-25 47-43" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path>
+              <path d="M23 41c-9-1-14-6-16-14 9 1 15 6 16 14Z" fill="currentColor"></path>
+              <path d="M33 30c8-2 13-7 15-15-9 2-14 7-15 15Z" fill="currentColor"></path>
+              <path d="M43 20c-7-2-10-7-10-13 7 2 10 7 10 13Z" fill="currentColor"></path>
+              <circle cx="58" cy="9" r="4.5" fill="currentColor"></circle>
+            </svg>
+          </div>
+        </div>
+        <div class="art-seal">慢<br />写</div>
+        <div class="hero-badge">
+          <svg class="badge-ring" viewBox="0 0 120 120" aria-hidden="true">
+            <defs>
+              <path id="hero-badge-circle" d="M 60,60 m -42,0 a 42,42 0 1,1 84,0 a 42,42 0 1,1 -84,0"></path>
+            </defs>
+            <text>
+              <textPath href="#hero-badge-circle" startOffset="0%">
+                WRITE SLOWLY · LIVE DEEPLY · STAY CURIOUS ·
+              </textPath>
+            </text>
+          </svg>
+          <span class="badge-center"><Icon name="sparkle" size={23} /></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      {
+        [0, 1].map(() => (
+          <div class="marquee-group">
+            {marqueeItems.map((item) => (
+              <span class:list={['marquee-item', item.lang === 'cn' ? 'marquee-cn' : 'marquee-en']}>
+                {item.text}
+                <svg class="marquee-star" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M10 1.5c.6 4.8 3.7 7.9 8.5 8.5-4.8.6-7.9 3.7-8.5 8.5-.6-4.8-3.7-7.9-8.5-8.5 4.8-.6 7.9-3.7 8.5-8.5Z"></path>
+                </svg>
+              </span>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <section class="latest" aria-labelledby="latest-title">
+    <div class="container">
+      <header class="section-head">
+        <div>
+          <p class="eyebrow">01 · Latest notes</p>
+          <h2 id="latest-title">最近写下的</h2>
+        </div>
+        <a class="section-link" href={withBase('/archive/')}>
+          查看全部 {posts.length} 篇
+          <Icon name="arrow-right" size={16} />
+        </a>
+      </header>
+
+      {
+        featured ? (
+          <article class="featured">
+            <a class="featured-cover" href={postUrl(featured.id)} tabindex="-1" aria-hidden="true">
+              <img
+                src={assetUrl(getCoverPath(featured.data.cover))}
+                alt=""
+                width="1200"
+                height="750"
+                fetchpriority="high"
+                decoding="async"
+              />
+              <span class="featured-badge">
+                <Icon name="bookmark" size={13} />
+                本期精选
+              </span>
+            </a>
+            <div class="featured-body">
+              <div class="featured-meta">
+                <span class="featured-kicker">FEATURED · 置顶</span>
+                <span class="meta-sep" aria-hidden="true">/</span>
+                <time datetime={featured.data.pubDate.toISOString()}>{formatDate(featured.data.pubDate, 'long')}</time>
+                <span class="meta-dot" aria-hidden="true"></span>
+                <span>约 {readingTime(featured)} 分钟</span>
+              </div>
+              <h3 class="featured-title">
+                <a href={postUrl(featured.id)}>{featured.data.title}</a>
+              </h3>
+              <p class="featured-desc">{featured.data.description}</p>
+              <ul class="featured-tags" aria-label="文章标签">
+                {
+                  featured.data.tags.map((tag) => (
+                    <li>
+                      <a href={tagUrl(tag)}>#{TAGS[tag].name}</a>
+                    </li>
+                  ))
+                }
+              </ul>
+              <a class="btn btn-primary featured-btn" href={postUrl(featured.id)}>
+                阅读全文
+                <Icon name="arrow-right" size={17} />
+              </a>
+            </div>
+          </article>
+        ) : (
+          <div class="empty-state">
+            <p>第一篇文章正在路上。</p>
+          </div>
+        )
+      }
+
+      {
+        latest.length > 0 && (
+          <div class="post-grid">
+            {latest.map((post, index) => (
+              <PostCard post={post} headingLevel="h3" eager={index === 0} />
+            ))}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="manifesto-section" aria-labelledby="manifesto-title">
+    <div class="container">
+      <div class="manifesto-panel">
+        <div class="manifesto-ring" aria-hidden="true"></div>
+        <div class="manifesto-head">
+          <p class="eyebrow panel-eyebrow">02 · About this place</p>
+          <h2 id="manifesto-title">
+            不追热点，<br />只留些<em>经得起重读</em><br />的东西。
+          </h2>
+        </div>
+        <div class="manifesto-copy">
+          <span class="manifesto-mark" aria-hidden="true">“</span>
+          <p>这里是我的数字花园。写技术，也写设计与生活里那些微小却重要的发现。</p>
+          <p>没有算法推荐，也没有更新指标。只是把真正想留下的东西，慢慢写清楚。</p>
+          <p class="manifesto-sign">—— {SITE.author.displayName}，写于某个安静的夜晚</p>
+          <a class="manifesto-link" href={withBase('/about/')}>
+            关于这个博客
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+        </div>
+
+        <div class="manifesto-topics">
+          <p class="topics-label">EXPLORE BY TOPIC · 按主题阅读</p>
+          <ul>
+            {
+              activeTags.map((tag, index) => (
+                <li>
+                  <a class="topic-link" href={tagUrl(tag.key)}>
+                    <span class="topic-no">{String(index + 1).padStart(2, '0')}</span>
+                    <span class="topic-name">{tag.name}</span>
+                    <span class="topic-arrow"><Icon name="arrow-up-right" size={16} /></span>
+                    <span class="topic-sub">{tag.en} · {tag.count} 篇</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  /* Hero ------------------------------------------------------------------ */
+  .hero {
+    position: relative;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(340px, 0.84fr);
+    align-items: center;
+    gap: clamp(36px, 6vw, 84px);
+    padding-top: clamp(50px, 7vw, 88px);
+    padding-bottom: clamp(56px, 7.5vw, 96px);
+  }
+
+  .hero-copy > * {
+    animation: rise-in 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-copy > :nth-child(1) {
+    animation-delay: 0.03s;
+  }
+
+  .hero-copy > :nth-child(2) {
+    animation-delay: 0.1s;
+  }
+
+  .hero-copy > :nth-child(3) {
+    animation-delay: 0.17s;
+  }
+
+  .hero-copy > :nth-child(4) {
+    animation-delay: 0.24s;
+  }
+
+  .hero-copy > :nth-child(5) {
+    animation-delay: 0.31s;
+  }
+
+  .hero-title {
+    margin-top: 22px;
+    font-family: var(--font-serif);
+    font-size: clamp(3.2rem, 7.4vw, 6.25rem);
+    font-weight: 650;
+    line-height: 1.1;
+    letter-spacing: -0.035em;
+  }
+
+  .title-line {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .title-line-accent {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 0.08em;
+  }
+
+  .accent-word {
+    color: var(--accent);
+  }
+
+  .accent-dot {
+    color: var(--ink);
+  }
+
+  .title-scribble {
+    position: absolute;
+    right: 5%;
+    bottom: -0.02em;
+    left: -2%;
+    width: 96%;
+    height: 0.21em;
+    color: var(--gold);
+    opacity: 0.82;
+    pointer-events: none;
+  }
+
+  .hero-intro {
+    max-width: 35em;
+    margin-top: 26px;
+    color: var(--ink-2);
+    font-size: clamp(0.99rem, 1.3vw, 1.06rem);
+    line-height: 1.98;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 31px;
+  }
+
+  .hero-stats {
+    display: flex;
+    align-items: stretch;
+    width: fit-content;
+    max-width: 100%;
+    margin-top: 40px;
+    padding-top: 21px;
+    border-top: 1px solid var(--line);
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 88px;
+    margin-right: clamp(18px, 3vw, 30px);
+    padding-right: clamp(18px, 3vw, 30px);
+    border-right: 1px solid var(--line);
+  }
+
+  .hero-stat:last-child {
+    margin-right: 0;
+    padding-right: 0;
+    border-right: 0;
+  }
+
+  .hero-stat strong {
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 1.7rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  .hero-stat span {
+    color: var(--ink-3);
+    font-size: 0.68rem;
+    font-weight: 560;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+  }
+
+  /* Hero illustration ----------------------------------------------------- */
+  .hero-art {
+    position: relative;
+    justify-self: end;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 1 / 1.04;
+    isolation: isolate;
+    animation: rise-in 0.95s 0.12s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .art-arch {
+    position: absolute;
+    top: 1%;
+    right: 0;
+    width: 80%;
+    height: 86%;
+    overflow: hidden;
+    border-radius: 260px 260px 34px 34px;
+    background:
+      linear-gradient(rgba(244, 234, 217, 0.075) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(244, 234, 217, 0.075) 1px, transparent 1px),
+      linear-gradient(155deg, #336555 0%, #1d4035 72%);
+    background-size:
+      44px 44px,
+      44px 44px,
+      100% 100%;
+    box-shadow: 0 36px 64px -36px rgba(17, 38, 30, 0.58);
+    z-index: 1;
+  }
+
+  .art-arch::before {
+    content: '';
+    position: absolute;
+    right: -86px;
+    bottom: -100px;
+    width: 304px;
+    height: 304px;
+    border: 1px solid rgba(244, 234, 217, 0.22);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 30px rgba(244, 234, 217, 0.045),
+      0 0 0 68px rgba(244, 234, 217, 0.03);
+  }
+
+  .art-arch::after {
+    content: '';
+    position: absolute;
+    top: 34px;
+    left: 42px;
+    width: 56px;
+    height: 56px;
+    border: 1px dashed rgba(244, 234, 217, 0.38);
+    border-radius: 50%;
+  }
+
+  .art-sun {
+    position: absolute;
+    top: 0;
+    right: 3%;
+    width: clamp(78px, 10vw, 112px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #e98866, #c8563b 68%);
+    box-shadow: 0 20px 40px -20px rgba(160, 61, 37, 0.65);
+    z-index: 2;
+  }
+
+  .note-sheet {
+    position: absolute;
+    top: 18%;
+    left: 0.5%;
+    width: 80%;
+    height: 76%;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background:
+      radial-gradient(var(--line-strong) 1px, transparent 1.3px),
+      var(--bg-soft);
+    background-size: 17px 17px;
+    box-shadow: 0 24px 50px -32px rgba(30, 38, 28, 0.45);
+    transform: rotate(-8deg);
+    z-index: 1;
+  }
+
+  .note-card {
+    position: absolute;
+    top: 17%;
+    left: 7%;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    width: 80%;
+    padding: clamp(22px, 3vw, 34px);
+    border: 1px solid var(--line);
+    border-radius: 5px 22px 5px 22px;
+    background: var(--surface-strong);
+    box-shadow: 0 36px 62px -28px rgba(22, 37, 29, 0.43);
+    color: var(--ink);
+    transform: rotate(-2.5deg);
+  }
+
+  .note-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    line-height: 1.4;
+  }
+
+  .note-top > span:first-child {
+    color: var(--accent-strong);
+  }
+
+  .note-quote {
+    margin: clamp(24px, 3.5vw, 36px) 0 clamp(30px, 4.2vw, 44px);
+    font-family: var(--font-serif);
+    font-size: clamp(1.72rem, 3.05vw, 2.42rem);
+    font-weight: 650;
+    line-height: 1.47;
+    letter-spacing: 0.005em;
+  }
+
+  .note-quote em {
+    position: relative;
+    display: inline-block;
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .note-quote em::after {
+    content: '';
+    position: absolute;
+    right: -2px;
+    bottom: 0.04em;
+    left: -1px;
+    z-index: -1;
+    height: 0.2em;
+    border-radius: 999px;
+    background: var(--gold);
+    opacity: 0.38;
+    transform: rotate(-1.2deg);
+  }
+
+  .note-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    padding-top: 15px;
+    padding-left: 30px;
+    border-top: 1px solid var(--line);
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.54rem;
+    font-weight: 600;
+    letter-spacing: 0.075em;
+    line-height: 1.6;
+    text-transform: uppercase;
+  }
+
+  .note-sprig {
+    flex-shrink: 0;
+    width: 46px;
+    height: 42px;
+    color: var(--moss);
+    opacity: 0.8;
+  }
+
+  .art-seal {
+    position: absolute;
+    top: 9%;
+    right: 0.5%;
+    z-index: 5;
+    padding: 10px 6px;
+    border-radius: 4px;
+    background: #b5412a;
+    box-shadow: 0 14px 28px -14px rgba(120, 42, 24, 0.6);
+    color: #fff6e8;
+    font-family: var(--font-serif);
+    font-size: 0.98rem;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: center;
+    transform: rotate(3.5deg);
+  }
+
+  .hero-badge {
+    position: absolute;
+    bottom: -4%;
+    left: -6%;
+    z-index: 6;
+    display: grid;
+    place-items: center;
+    width: clamp(92px, 9.6vw, 118px);
+    aspect-ratio: 1;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--bg);
+    box-shadow: 0 20px 38px -22px rgba(10, 22, 16, 0.62);
+  }
+
+  .badge-ring {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 8px;
+    overflow: visible;
+    animation: spin-slow 28s linear infinite;
+  }
+
+  .badge-ring text {
+    fill: currentColor;
+    font-family: var(--font-sans);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.64px;
+  }
+
+  .badge-center {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 43%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--accent);
+  }
+
+  /* Marquee --------------------------------------------------------------- */
+  .marquee {
+    overflow: hidden;
+    padding: 17px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--surface);
+  }
+
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 42s linear infinite;
+    will-change: transform;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+
+  .marquee-group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+  }
+
+  .marquee-item {
+    display: inline-flex;
+    align-items: center;
+    gap: clamp(22px, 3vw, 42px);
+    padding-right: clamp(22px, 3vw, 42px);
+    white-space: nowrap;
+  }
+
+  .marquee-cn {
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 1.07rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
+  .marquee-en {
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 650;
+    letter-spacing: 0.13em;
+  }
+
+  .marquee-star {
+    flex-shrink: 0;
+    width: 13px;
+    height: 13px;
+    color: var(--accent);
+    opacity: 0.85;
+  }
+
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* Latest ---------------------------------------------------------------- */
+  .latest {
+    padding-top: clamp(64px, 8vw, 102px);
+    padding-bottom: clamp(20px, 4vw, 44px);
+  }
+
+  .featured {
+    display: grid;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 30px;
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+  }
+
+  .featured-cover {
+    position: relative;
+    display: block;
+    min-height: 400px;
+    margin: 12px 0 12px 12px;
+    overflow: hidden;
+    border-radius: 21px;
+    background: var(--bg-deep);
+  }
+
+  .featured-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .featured:hover .featured-cover img {
+    transform: scale(1.035);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px 6px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(17, 34, 27, 0.7);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    color: #fbf3e5;
+    font-size: 0.69rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    line-height: 1.4;
+  }
+
+  .featured-body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: clamp(28px, 4vw, 48px) clamp(25px, 3.6vw, 44px) clamp(28px, 4vw, 46px) clamp(24px, 3.2vw, 38px);
+  }
+
+  .featured-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    color: var(--ink-3);
+    font-family: var(--font-mono);
+    font-size: 0.67rem;
+    font-weight: 500;
+    letter-spacing: 0.025em;
+    line-height: 1.7;
+  }
+
+  .featured-kicker {
+    color: var(--accent-strong);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .meta-sep {
+    opacity: 0.4;
+  }
+
+  .meta-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .featured-title {
+    margin: 15px 0 14px;
+    font-family: var(--font-serif);
+    font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+    font-weight: 650;
+    line-height: 1.36;
+    letter-spacing: -0.018em;
+  }
+
+  .featured-title a {
+    color: var(--ink);
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .featured-title a:hover {
+    color: var(--accent-strong);
+  }
+
+  .featured-desc {
+    color: var(--ink-2);
+    font-size: 0.95rem;
+    line-height: 1.95;
+  }
+
+  .featured-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 20px;
+    list-style: none;
+  }
+
+  .featured-tags a {
+    display: inline-flex;
+    padding: 4px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--ink-3);
+    font-size: 0.7rem;
+    font-weight: 600;
+    line-height: 1.55;
+    text-decoration: none;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .featured-tags a:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+  }
+
+  .featured-btn {
+    margin-top: 27px;
+  }
+
+  .post-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: clamp(16px, 2.1vw, 25px);
+    margin-top: clamp(18px, 2.3vw, 27px);
+  }
+
+  .empty-state {
+    padding: 44px 24px;
+    border: 1px dashed var(--line-strong);
+    border-radius: 22px;
+    color: var(--ink-3);
+    text-align: center;
+  }
+
+  /* Manifesto ------------------------------------------------------------- */
+  .manifesto-section {
+    padding-top: clamp(38px, 5vw, 62px);
+  }
+
+  .manifesto-panel {
+    --panel-ink: #f3ebdc;
+    --panel-soft: rgba(243, 235, 220, 0.72);
+    --panel-line: rgba(243, 235, 220, 0.15);
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1.03fr) minmax(0, 0.97fr);
+    gap: clamp(28px, 4.5vw, 64px);
+    overflow: hidden;
+    padding: clamp(32px, 5.2vw, 68px);
+    border-radius: 32px;
+    background:
+      radial-gradient(650px 360px at 92% -6%, rgba(231, 122, 88, 0.17), transparent 62%),
+      linear-gradient(145deg, #1c3a31 0%, #152c26 100%);
+    box-shadow: 0 34px 70px -42px rgba(10, 26, 20, 0.65);
+    color: var(--panel-ink);
+  }
+
+  .manifesto-panel::after {
+    content: '';
+    position: absolute;
+    bottom: -130px;
+    left: 36%;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: #e27655;
+    filter: blur(2px);
+    opacity: 0.055;
+    pointer-events: none;
+  }
+
+  .manifesto-ring {
+    position: absolute;
+    top: -158px;
+    right: -94px;
+    width: 380px;
+    height: 380px;
+    border: 1px solid rgba(243, 235, 220, 0.14);
+    border-radius: 50%;
+    box-shadow:
+      0 0 0 32px rgba(243, 235, 220, 0.03),
+      0 0 0 72px rgba(243, 235, 220, 0.02);
+    pointer-events: none;
+  }
+
+  .manifesto-head,
+  .manifesto-copy,
+  .manifesto-topics {
+    position: relative;
+    z-index: 1;
+  }
+
+  .panel-eyebrow {
+    color: #f09071;
+  }
+
+  .manifesto-head h2 {
+    margin-top: 18px;
+    font-family: var(--font-serif);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 600;
+    line-height: 1.38;
+    letter-spacing: -0.025em;
+    color: var(--panel-ink);
+  }
+
+  .manifesto-head em {
+    color: #f29576;
+    font-style: normal;
+    white-space: nowrap;
+  }
+
+  .manifesto-copy {
+    align-self: center;
+    padding-top: 10px;
+  }
+
+  .manifesto-mark {
+    display: block;
+    height: 41px;
+    color: #f09071;
+    font-family: var(--font-serif);
+    font-size: 4.4rem;
+    line-height: 1;
+    opacity: 0.85;
+  }
+
+  .manifesto-copy p {
+    max-width: 30em;
+    margin-top: 13px;
+    color: var(--panel-soft);
+    font-size: 0.94rem;
+    line-height: 2.02;
+  }
+
+  .manifesto-copy .manifesto-sign {
+    margin-top: 22px;
+    color: rgba(243, 235, 220, 0.52);
+    font-family: var(--font-serif);
+    font-size: 0.86rem;
+    letter-spacing: 0.02em;
+  }
+
+  .manifesto-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 21px;
+    padding-bottom: 3px;
+    border-bottom: 1px solid rgba(243, 235, 220, 0.35);
+    color: var(--panel-ink);
+    font-size: 0.86rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .manifesto-link:hover {
+    border-color: #f09071;
+    color: #f09071;
+  }
+
+  .manifesto-topics {
+    grid-column: 1 / -1;
+    margin-top: 4px;
+    padding-top: clamp(22px, 3vw, 32px);
+    border-top: 1px solid var(--panel-line);
+  }
+
+  .topics-label {
+    margin-bottom: 15px;
+    color: rgba(243, 235, 220, 0.48);
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .manifesto-topics ul {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    list-style: none;
+  }
+
+  .topic-link {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto auto;
+    align-items: center;
+    column-gap: 10px;
+    row-gap: 3px;
+    padding: 13px 15px 12px;
+    border: 1px solid var(--panel-line);
+    border-radius: 14px;
+    color: var(--panel-ink);
+    text-decoration: none;
+    transition:
+      background-color 0.25s ease,
+      border-color 0.25s ease,
+      transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .topic-link:hover {
+    border-color: rgba(243, 235, 220, 0.33);
+    background: rgba(243, 235, 220, 0.065);
+    transform: translateY(-3px);
+  }
+
+  .topic-no {
+    grid-row: 1 / span 2;
+    align-self: start;
+    padding-top: 4px;
+    color: #ef9274;
+    font-family: var(--font-mono);
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+  }
+
+  .topic-name {
+    font-family: var(--font-serif);
+    font-size: 1.17rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .topic-sub {
+    grid-column: 2;
+    color: rgba(243, 235, 220, 0.45);
+    font-family: var(--font-mono);
+    font-size: 0.57rem;
+    font-weight: 500;
+    letter-spacing: 0.055em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .topic-arrow {
+    grid-column: 3;
+    grid-row: 1 / span 2;
+    color: rgba(243, 235, 220, 0.55);
+    transition:
+      color 0.25s ease,
+      transform 0.25s ease;
+  }
+
+  .topic-link:hover .topic-arrow {
+    color: #f09071;
+    transform: translate(2px, -2px);
+  }
+
+  /* Responsive ------------------------------------------------------------ */
+  @media (max-width: 1000px) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.82fr);
+      gap: 36px;
+    }
+
+    .featured {
+      grid-template-columns: 1fr;
+    }
+
+    .featured-cover {
+      min-height: 0;
+      margin: 12px 12px 0;
+      aspect-ratio: 16 / 10;
+    }
+
+    .featured-body {
+      padding: 29px 28px 32px;
+    }
+
+    .featured-desc {
+      max-width: 42em;
+    }
+
+    .manifesto-topics ul {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 860px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 48px;
+      padding-top: 48px;
+    }
+
+    .hero-copy {
+      max-width: 650px;
+    }
+
+    .hero-art {
+      justify-self: center;
+      max-width: 440px;
+    }
+
+    .hero-title {
+      font-size: clamp(3.2rem, 10vw, 5.2rem);
+    }
+
+    .manifesto-panel {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .manifesto-copy {
+      padding-top: 0;
+    }
+
+    .manifesto-topics {
+      margin-top: 6px;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .section-head {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .section-head .section-link {
+      margin-bottom: 0;
+    }
+
+    .featured-cover {
+      aspect-ratio: 16 / 10;
+      margin: 8px 8px 0;
+      border-radius: 19px;
+    }
+
+    .featured {
+      border-radius: 24px;
+    }
+
+    .featured-body {
+      padding: 24px 21px 27px;
+    }
+
+    .featured-title {
+      margin-top: 12px;
+      font-size: clamp(1.75rem, 7.7vw, 2.25rem);
+    }
+
+    .manifesto-panel {
+      padding: 30px 23px 24px;
+      border-radius: 25px;
+    }
+
+    .manifesto-head h2 {
+      font-size: clamp(1.9rem, 8vw, 2.55rem);
+    }
+
+    .manifesto-mark {
+      display: none;
+    }
+
+    .manifesto-copy {
+      padding-top: 0;
+    }
+  }
+
+  @media (max-width: 520px) {
+    .hero-stats {
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .hero-stat {
+      min-width: 0;
+      margin-right: 12px;
+      padding-right: 12px;
+    }
+
+    .hero-stat strong {
+      font-size: 1.48rem;
+    }
+
+    .hero-stat span {
+      font-size: 0.64rem;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-actions {
+      align-items: stretch;
+      flex-direction: column;
+    }
+
+    .hero-actions .btn {
+      width: 100%;
+    }
+
+    .hero-art {
+      max-width: 380px;
+    }
+
+    .note-bottom > span {
+      max-width: 76%;
+    }
+
+    .note-bottom {
+      gap: 8px;
+      padding-left: 28px;
+      font-size: 0.49rem;
+      letter-spacing: 0.04em;
+    }
+
+    .note-sprig {
+      width: 34px;
+      height: 32px;
+    }
+
+    .manifesto-topics ul {
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .topic-link {
+      padding: 11px 11px 10px;
+      column-gap: 7px;
+    }
+
+    .topic-name {
+      font-size: 1.05rem;
+    }
+
+    .topic-sub {
+      font-size: 0.52rem;
+      letter-spacing: 0.02em;
+    }
+  }
+
+  @media (max-width: 360px) {
+    .hero-title {
+      font-size: 2.8rem;
+    }
+
+    .brand-sub {
+      display: none;
+    }
+  }
+</style>

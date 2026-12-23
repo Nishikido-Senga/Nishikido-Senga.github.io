@@ -1,0 +1,177 @@
+---
+import Icon from '@/components/Icon.astro';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { withBase } from '@/lib/url';
+---
+
+<BaseLayout
+  title="页面未找到"
+  description="你访问的页面不存在，或许它已经被移动，或者从未在这里。"
+  noindex={true}
+>
+  <section class="not-found container">
+    <div class="nf-digits" aria-hidden="true">
+      <span>4</span>
+      <span class="nf-zero">
+        <svg viewBox="0 0 52 52" width="52" height="52" fill="none">
+          <path d="M26 6c2.2 14.2 8.8 20.8 23 23-14.2 2.2-20.8 8.8-23 23-2.2-14.2-8.8-20.8-23-23C17.2 26.8 23.8 20.2 26 6Z" fill="currentColor"></path>
+        </svg>
+      </span>
+      <span>4</span>
+    </div>
+
+    <p class="eyebrow nf-eyebrow">404 · Lost in the notes</p>
+    <h1>这一页，<em>走丢了。</em></h1>
+    <p class="nf-text">
+      也许链接已经改变，也许它从一开始就不在这里。<br />
+      不如回到首页，或者去文章里找找想读的东西。
+    </p>
+
+    <div class="nf-actions">
+      <a class="btn btn-primary" href={withBase('/')}>
+        回到首页
+        <Icon name="arrow-right" size={17} />
+      </a>
+      <button class="btn btn-secondary" type="button" data-search-open>
+        <Icon name="search" size={16} />
+        搜索文章
+      </button>
+    </div>
+
+    <p class="nf-links">
+      或者去
+      <a href={withBase('/archive/')}>归档</a>
+      <span aria-hidden="true">·</span>
+      <a href={withBase('/tags/')}>主题</a>
+      里逛逛
+    </p>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: clamp(54px, 8vw, 102px);
+    padding-bottom: 12px;
+    text-align: center;
+  }
+
+  .nf-digits {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(2px, 1vw, 12px);
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: clamp(7.5rem, 19vw, 13.5rem);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.07em;
+    user-select: none;
+  }
+
+  .nf-zero {
+    display: grid;
+    place-items: center;
+    flex: 0 0 auto;
+    width: 0.72em;
+    height: 0.72em;
+    margin: 0 0.075em 0 0.11em;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #e48361, #c5543b 72%);
+    box-shadow: 0 22px 42px -26px rgba(130, 48, 26, 0.65);
+    color: #fff5e6;
+    font-size: 0.47em;
+    transform: rotate(8deg);
+  }
+
+  .nf-zero svg {
+    width: 0.42em;
+    height: 0.42em;
+  }
+
+  .nf-eyebrow {
+    margin-top: 34px;
+  }
+
+  .nf-eyebrow::after {
+    content: '';
+    flex-shrink: 0;
+    width: 24px;
+    height: 1.5px;
+    background: currentColor;
+    opacity: 0.7;
+  }
+
+  .not-found h1 {
+    margin-top: 16px;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: clamp(2.05rem, 4.4vw, 3.25rem);
+    font-weight: 650;
+    line-height: 1.35;
+    letter-spacing: -0.02em;
+  }
+
+  .not-found h1 em {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .nf-text {
+    margin-top: 18px;
+    color: var(--ink-2);
+    font-size: 0.96rem;
+    line-height: 1.98;
+  }
+
+  .nf-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 30px;
+  }
+
+  .nf-links {
+    margin-top: 24px;
+    color: var(--ink-3);
+    font-size: 0.78rem;
+  }
+
+  .nf-links a {
+    margin: 0 4px;
+    color: var(--ink);
+    font-weight: 600;
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--line-strong);
+    transition:
+      color 0.2s ease,
+      text-decoration-color 0.2s ease;
+  }
+
+  .nf-links a:hover {
+    color: var(--accent-strong);
+    text-decoration-color: var(--accent);
+  }
+
+  .nf-links span {
+    margin: 0 5px;
+    opacity: 0.45;
+  }
+
+  @media (max-width: 480px) {
+    .nf-text br {
+      display: none;
+    }
+
+    .nf-actions {
+      align-items: stretch;
+      flex-direction: column;
+      width: 100%;
+      max-width: 300px;
+    }
+  }
+</style>

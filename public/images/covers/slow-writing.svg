@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" role="img" aria-labelledby="title desc">
+  <title id="title">在喧嚣里，慢慢写</title>
+  <desc id="desc">暖橙色太阳从层叠的山丘与翻开的书页之间升起，书页中长出一枝新芽。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f5ebdb"/>
+      <stop offset="1" stop-color="#e9d7bf"/>
+    </linearGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e47552"/>
+      <stop offset="1" stop-color="#c95136"/>
+    </linearGradient>
+    <clipPath id="sunClip">
+      <circle cx="866" cy="300" r="198"/>
+    </clipPath>
+    <filter id="grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="750" fill="url(#bg)"/>
+
+  <!-- sun and its quiet orbit -->
+  <circle cx="866" cy="300" r="268" fill="none" stroke="#1d2b26" stroke-opacity=".22" stroke-width="1.5" stroke-dasharray="3 11"/>
+  <circle cx="1132" cy="300" r="5" fill="#1d2b26"/>
+  <circle cx="866" cy="300" r="231" fill="none" stroke="#1d2b26" stroke-opacity=".16" stroke-width="1.5"/>
+  <circle cx="866" cy="300" r="198" fill="url(#sun)"/>
+  <g clip-path="url(#sunClip)" fill="#a43e2d" opacity=".34">
+    <rect x="648" y="370" width="436" height="12"/>
+    <rect x="648" y="401" width="436" height="12"/>
+    <rect x="648" y="432" width="436" height="12"/>
+    <rect x="648" y="463" width="436" height="12"/>
+  </g>
+  <g stroke="#1d2b26" stroke-width="2" stroke-linecap="round" opacity=".55">
+    <path d="M866 28v24"/><path d="M1040 94l-17 17"/><path d="M1104 266h-24"/>
+    <path d="M628 266h-24"/><path d="M692 94l17 17"/>
+  </g>
+
+  <!-- floating notes -->
+  <g fill="#1d2b26" opacity=".5">
+    <circle cx="103" cy="245" r="4"/><circle cx="126" cy="245" r="4"/><circle cx="149" cy="245" r="4"/>
+    <circle cx="103" cy="268" r="4"/><circle cx="126" cy="268" r="4"/><circle cx="149" cy="268" r="4"/>
+    <circle cx="103" cy="291" r="4"/><circle cx="126" cy="291" r="4"/><circle cx="149" cy="291" r="4"/>
+  </g>
+  <path d="M175 320c38-20 60-14 96-41" fill="none" stroke="#1d2b26" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 12"/>
+  <path d="M725 230c22-32 47-42 67-78" fill="none" stroke="#1d2b26" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="1 12"/>
+
+  <!-- layered hills -->
+  <path d="M0 562C192 478 356 524 548 588c178 61 360 14 652 35v127H0Z" fill="#d1a052"/>
+  <path d="M0 608c196-82 357-22 552 40 236 74 420-20 648-10v112H0Z" fill="#456656"/>
+  <path d="M0 675c245-58 491-25 703 12 197 34 340-4 497-31v94H0Z" fill="#1c322e"/>
+
+  <!-- open book -->
+  <g transform="translate(0 18)">
+    <path d="M151 479 468 552 815 464 804 492 469 579 145 505Z" fill="#1d2b26" opacity=".16"/>
+    <path d="M141 458 467 525 823 435 814 472 469 562 138 490Z" fill="#b79f80"/>
+    <path d="M132 439Q303 402 465 469v141Q304 553 124 579Z" fill="#fbf4e8"/>
+    <path d="M465 469q174-67 353-31l20 133q-190-49-373 39Z" fill="#f5ebdb"/>
+    <path d="M465 469v141" stroke="#baa487" stroke-width="3"/>
+    <path d="M465 469q174-67 353-31" fill="none" stroke="#1d2b26" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M465 469Q303 402 132 439" fill="none" stroke="#1d2b26" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M132 439q173-36 333 30 173-65 353-31l12 33" fill="none" stroke="#1d2b26" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M465 610q175-85 373-39" fill="none" stroke="#1d2b26" stroke-width="4" stroke-linejoin="round"/>
+    <g fill="none" stroke="#405148" stroke-width="5.5" stroke-linecap="round" opacity=".55">
+      <path d="M182 485q104-17 221 29"/>
+      <path d="M186 512q100-12 214 31"/>
+      <path d="M204 543q81-2 160 30"/>
+      <path d="M515 494q111-40 235-18"/>
+      <path d="M522 523q108-32 230-12"/>
+      <path d="M552 553q85-19 191-8"/>
+    </g>
+    <!-- a sprig of new thoughts -->
+    <path d="M465 466c-5-74 30-134 84-179" fill="none" stroke="#2e584b" stroke-width="5" stroke-linecap="round"/>
+    <path d="M491 411c-44 -6 -64 -37 -65 -69 38 2 68 24 65 69Z" fill="#2e584b"/>
+    <path d="M501 376c35 -9 53 -36 55 -66 -34 1 -59 25 -55 66Z" fill="#cc9b4e"/>
+    <path d="M518 339c-30 -13 -38 -39 -32 -63 29 6 45 29 32 63Z" fill="#2e584b"/>
+    <path d="M549 290c23 -8 35 -28 35 -52 -25 5 -42 23 -35 52Z" fill="#d05a3d"/>
+    <circle cx="554" cy="279" r="10" fill="#c54d34"/>
+  </g>
+
+  <!-- small leaves in the wind -->
+  <path d="M92 152c17-14 32-15 43-41-22 1-39 14-43 41Z" fill="#c95136" opacity=".8"/>
+  <path d="M1012 525c20-4 32-14 41-36-22 2-39 12-41 36Z" fill="#f2dfc3" opacity=".85"/>
+
+  <!-- labels -->
+  <g fill="#1d2b26" font-family="Manrope, 'Helvetica Neue', Arial, sans-serif" font-size="15" font-weight="700" letter-spacing="3.4">
+    <text x="60" y="76">SENGA'S NOTES</text>
+    <text x="1140" y="76" text-anchor="end">NO. 01 — 2026</text>
+  </g>
+  <path d="M60 94h310" stroke="#1d2b26" stroke-width="1.5" opacity=".45"/>
+
+  <!-- seal -->
+  <g transform="translate(1080 582)">
+    <rect width="56" height="108" rx="5" fill="#bd4a33"/>
+    <g fill="#fbf3e4" font-family="'Noto Serif SC', 'Songti SC', SimSun, serif" font-size="28" font-weight="700" text-anchor="middle">
+      <text x="28" y="42">慢</text>
+      <text x="28" y="84">写</text>
+    </g>
+  </g>
+
+  <rect width="1200" height="750" filter="url(#grain)" opacity=".1" style="mix-blend-mode:multiply"/>
+</svg>
